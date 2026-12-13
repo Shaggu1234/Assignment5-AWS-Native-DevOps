@@ -1,11 +1,11 @@
 #!/bin/bash
-
 set -e
 
-echo "Installing Apache web server..."
+echo "Installing Apache on Ubuntu..."
 
-dnf install -y httpd
+apt-get update -y
+apt-get install -y apache2
 
-systemctl stop httpd || true
+systemctl stop apache2 || true
 
 echo "BeforeInstall completed."
