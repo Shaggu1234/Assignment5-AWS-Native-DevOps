@@ -1,0 +1,32 @@
+
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing application dependencies..."
+      - chmod +x tests/test_app.sh
+      - chmod +x scripts/*.sh
+
+  pre_build:
+    commands:
+      - echo "Starting pre-build validation..."
+      - echo "Build started on $(date)"
+
+  build:
+    commands:
+      - echo "Running application tests..."
+      - bash tests/test_app.sh
+
+  post_build:
+    commands:
+      - echo "Build and testing completed successfully."
+      - echo "Preparing deployment artifacts..."
+
+artifacts:
+  files:
+    - index.html
+    - appspec.yml
+    - scripts/**/*
+  discard-paths: no
+
